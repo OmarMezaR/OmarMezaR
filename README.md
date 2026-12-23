@@ -1,16 +1,47 @@
-## Hi there 👋
+# Football Lakehouse
 
-<!--
-**OmarMezaR/OmarMezaR** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+> **Status:** In progress. This README describes the planned design.
 
-Here are some ideas to get you started:
+An end-to-end data pipeline that collects football matches from several leagues and turns them into analytics-ready tables.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Questions it answers
+- Which league has the most goals per match?
+- How strong is home advantage in each league?
+- Which teams are in the best recent form?
+
+## Architecture
+```mermaid
+flowchart LR
+  A[football-data.org API] --> B[Bronze: raw JSON]
+  B --> C[Silver: clean Delta tables]
+  C --> D[Gold: star schema]
+  D --> E[Power BI]
+```
+
+## Stack
+Python, PySpark, Delta Lake, Databricks, Lakeflow Jobs, Power BI, GitHub Actions
+
+## Data model (Gold)
+| Table | Grain |
+|---|---|
+| `fact_match` | One row per match |
+| `dim_team` | One row per team |
+| `dim_competition` | One row per competition |
+| `dim_date` | One row per calendar date |
+
+## Data quality
+- Unique match ID
+- Home and away teams must be different
+- Finished matches must have a non-negative score
+- Invalid records go to a quarantine table
+
+## Roadmap
+- [ ] Ingest one league into Bronze
+- [ ] Build Silver with incremental `MERGE`
+- [ ] Build the Gold star schema
+- [ ] Add quality checks and orchestration
+- [ ] Add tests and CI
+- [ ] Publish the dashboard
+
+## Documentation to add
+Setup instructions, source-to-target mapping, data dictionary, design decisions and lessons learned.
