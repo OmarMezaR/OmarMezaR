@@ -1,47 +1,18 @@
-# Football Lakehouse
+# Omar Alejandro Meza Reyes
+**Data Engineer** · Mexico City
 
-> **Status:** In progress. This README describes the planned design.
+Data professional working with data since 2020, moving from BI analysis to data architecture and data engineering. I build ETL pipelines and data models with a focus on quality, reliability and clear documentation.
 
-An end-to-end data pipeline that collects football matches from several leagues and turns them into analytics-ready tables.
+**Certification:** [Databricks Data Engineer Associate](https://credentials.databricks.com/225c185b-6fc5-41db-a06f-b4b08889f995)
 
-## Questions it answers
-- Which league has the most goals per match?
-- How strong is home advantage in each league?
-- Which teams are in the best recent form?
+## Tech stack
+- **Cloud and platforms:** Azure Data Factory, Azure Databricks, Microsoft Fabric, Azure SQL, Snowflake
+- **Languages:** SQL, Python, PySpark, C#, Kotlin
+- **Databases:** SQL Server, MongoDB, Redis
+- **Tools:** SSIS, Power BI, Azure DevOps, GitHub
 
-## Architecture
-```mermaid
-flowchart LR
-  A[football-data.org API] --> B[Bronze: raw JSON]
-  B --> C[Silver: clean Delta tables]
-  C --> D[Gold: star schema]
-  D --> E[Power BI]
-```
+## Featured project
+**Football Lakehouse** (in progress): a medallion-architecture pipeline for football league data.
 
-## Stack
-Python, PySpark, Delta Lake, Databricks, Lakeflow Jobs, Power BI, GitHub Actions
-
-## Data model (Gold)
-| Table | Grain |
-|---|---|
-| `fact_match` | One row per match |
-| `dim_team` | One row per team |
-| `dim_competition` | One row per competition |
-| `dim_date` | One row per calendar date |
-
-## Data quality
-- Unique match ID
-- Home and away teams must be different
-- Finished matches must have a non-negative score
-- Invalid records go to a quarantine table
-
-## Roadmap
-- [ ] Ingest one league into Bronze
-- [ ] Build Silver with incremental `MERGE`
-- [ ] Build the Gold star schema
-- [ ] Add quality checks and orchestration
-- [ ] Add tests and CI
-- [ ] Publish the dashboard
-
-## Documentation to add
-Setup instructions, source-to-target mapping, data dictionary, design decisions and lessons learned.
+## Contact
+mezareyesomar.7@gmail.com · English B2–C1
